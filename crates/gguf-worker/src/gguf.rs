@@ -115,6 +115,7 @@ impl GgufSession {
             &ModelOptions {
                 backend,
                 device: explicit_device,
+                ..ModelOptions::default()
             },
         )
         .map_err(|e| TranscribeError::InitFailed(format!("GGUF model load: {e}")))?;
